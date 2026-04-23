@@ -1,0 +1,262 @@
+:root {
+  --ink: #1a0f0a;
+  --panel: rgba(255, 247, 238, 0.92);
+  --crimson: #8d1b16;
+  --gold: #d9a441;
+  --smoke: #f2e6d6;
+  --shadow: rgba(19, 9, 6, 0.25);
+  --accent: #2f5d62;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, #fff3e0 0%, #f3d9c3 55%, #c8806d 100%);
+  min-height: 100vh;
+}
+
+.scene {
+  padding: 32px 6vw 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(0.5px);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.scene::before {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #ffddc1 0%, transparent 70%);
+  top: -120px;
+  left: -120px;
+}
+
+.scene::after {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #f3c28f 0%, transparent 70%);
+  bottom: -160px;
+  right: -120px;
+}
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sigil {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--crimson), #cf534d);
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+  box-shadow: 0 12px 24px var(--shadow);
+}
+
+.title {
+  font-family: "Copperplate", "Palatino Linotype", serif;
+  font-size: 26px;
+  letter-spacing: 1.5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 12px 30px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: floatIn 0.7s ease both;
+}
+
+.panel-header h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.panel-header p {
+  margin: 0;
+  opacity: 0.65;
+  font-size: 14px;
+}
+
+.chat-log {
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--smoke);
+  min-height: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  padding: 12px 14px;
+  border-radius: 16px;
+  max-width: 85%;
+  line-height: 1.4;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #ffe1c9, #f6bfa7);
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #fdf6ea, #e9d4c0);
+}
+
+.composer textarea {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid #d5c1b3;
+  padding: 10px;
+  font-family: inherit;
+  resize: vertical;
+  background: white;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-family: "Copperplate", "Palatino Linotype", serif;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px var(--shadow);
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--crimson), #c8503f);
+  color: white;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--crimson);
+  color: var(--crimson);
+}
+
+.transcript-box {
+  min-height: 180px;
+  background: white;
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px dashed #d5c1b3;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mic-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.event-form {
+  display: grid;
+  gap: 12px;
+}
+
+.event-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.event-form input,
+.event-form textarea {
+  border-radius: 12px;
+  border: 1px solid #d5c1b3;
+  padding: 8px 10px;
+  font-family: inherit;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+  }
+}

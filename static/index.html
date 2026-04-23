@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crimson Jarvis</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scene">
+      <header class="topbar">
+        <div class="brand">
+          <span class="sigil">CJ</span>
+          <div>
+            <div class="title">Crimson Jarvis</div>
+            <div class="subtitle">Voice, calendar, and action in one cockpit</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="authBtn" class="ghost">Authorize Calendar</button>
+          <button id="listBtn" class="ghost">List Events</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel chat">
+          <div class="panel-header">
+            <h2>Command Deck</h2>
+            <p>Talk to Jarvis, schedule meetings, ask for help.</p>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+          <div class="composer">
+            <textarea id="chatInput" rows="3" placeholder="Ask Jarvis to schedule a meeting..."></textarea>
+            <div class="composer-actions">
+              <button id="sendBtn" class="primary">Send</button>
+              <button id="clearBtn" class="ghost">Clear</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel transcript">
+          <div class="panel-header">
+            <h2>Live Transcript</h2>
+            <p>Dictate hands-free. Send the transcript to the chat.</p>
+          </div>
+          <div id="transcriptBox" class="transcript-box"></div>
+          <div class="mic-row">
+            <button id="micBtn" class="primary">Start Mic</button>
+            <button id="stopMicBtn" class="ghost">Stop Mic</button>
+            <button id="sendTranscriptBtn" class="ghost">Send Transcript</button>
+          </div>
+        </section>
+
+        <section class="panel schedule">
+          <div class="panel-header">
+            <h2>Quick Meeting</h2>
+            <p>Fill details or just ask Jarvis in chat.</p>
+          </div>
+          <form id="eventForm" class="event-form">
+            <label>
+              Title
+              <input type="text" name="title" required />
+            </label>
+            <label>
+              Date
+              <input type="date" name="date" required />
+            </label>
+            <label>
+              Time
+              <input type="time" name="time" required />
+            </label>
+            <label>
+              Duration (minutes)
+              <input type="number" name="duration" min="15" value="30" required />
+            </label>
+            <label>
+              Attendees (comma emails)
+              <input type="text" name="attendees" />
+            </label>
+            <label>
+              Notes
+              <textarea name="description" rows="2"></textarea>
+            </label>
+            <button class="primary" type="submit">Create Event</button>
+            <div id="eventStatus" class="status"></div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
