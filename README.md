@@ -1,89 +1,33 @@
-🔴 Crimson Jarvis
+# 🔴 Crimson Jarvis
 
-Crimson Jarvis is a standalone Flask-based web assistant that integrates Google Gemini (free API) with Google Calendar OAuth to help you create, manage, and schedule events — all through a simple web interface. It also supports live voice transcription via the browser.
+Crimson Jarvis is a standalone Flask web application that integrates Google Gemini (free API) with Google Calendar OAuth to enable intelligent event creation and scheduling through a simple web interface.
 
-🚀 Features
-🤖 Gemini-powered AI assistant (Google AI Studio API)
-📅 Google Calendar integration (OAuth 2.0)
-📝 Create, read, and manage calendar events
-🎙️ Live voice transcription using Web Speech API
-🌐 Lightweight Flask web app (no heavy frontend frameworks)
-🛠️ Tech Stack
-Backend: Flask (Python)
-AI: Google Gemini API (AI Studio)
-Auth: Google OAuth 2.0
-APIs: Google Calendar API
-Frontend: HTML, JS (with Web Speech API)
-⚙️ Setup Instructions
-1️⃣ Clone the Repository
+---
+
+## 🚀 Features
+
+- Gemini-powered AI assistant (Google AI Studio API)
+- Google Calendar integration (OAuth 2.0)
+- Create, read, and manage calendar events
+- Live voice transcription using Web Speech API
+- Lightweight Flask-based app
+
+---
+
+## 🛠️ Tech Stack
+
+- Backend: Flask (Python)
+- AI: Google Gemini API
+- Auth: Google OAuth 2.0
+- API: Google Calendar API
+- Frontend: HTML, JavaScript (Web Speech API)
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone Repository
+
+```bash
 git clone https://github.com/yourusername/crimson-jarvis.git
 cd crimson-jarvis
-2️⃣ Create Virtual Environment
-Windows (PowerShell)
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-macOS / Linux
-python3 -m venv .venv
-source .venv/bin/activate
-3️⃣ Install Dependencies
-pip install -r requirements.txt
-4️⃣ Configure Environment Variables
-
-Copy the example file:
-
-cp .env.example .env
-
-Fill in the required values:
-
-GEMINI_API_KEY=your_gemini_api_key_here
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-SECRET_KEY=your_flask_secret_key
-REDIRECT_URI=http://localhost:5000/oauth2callback
-5️⃣ Run the Application
-Windows (PowerShell)
-$env:FLASK_APP="app.py"
-$env:FLASK_ENV="development"
-python app.py
-macOS / Linux
-export FLASK_APP=app.py
-export FLASK_ENV=development
-python app.py
-🔑 Google Setup (Important)
-Enable APIs:
-Google Calendar API
-OAuth 2.0 Credentials
-Steps:
-Go to Google Cloud Console
-Create a new project
-Enable Google Calendar API
-Create OAuth credentials
-
-Add redirect URI:
-
-http://localhost:5000/oauth2callback
-🧠 Gemini API Setup
-Visit Google AI Studio
-Generate a free API key
-Add it to your .env file
-🎙️ Voice Transcription
-Uses browser Web Speech API
-Works best in Google Chrome
-No backend processing required
-🔒 Permissions
-
-The app requests limited Google Calendar access:
-
-Read events
-Create/edit events
-
-No unnecessary scopes are used.
-
-📂 Project Structure
-crimson-jarvis/
-│── app.py
-│── requirements.txt
-│── .env.example
-│── templates/
-│── static/
-│── utils/
